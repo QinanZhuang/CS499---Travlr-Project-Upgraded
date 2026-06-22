@@ -118,7 +118,7 @@ img {
 	font-size: 15px;
 	line-height: 30px;
 	margin: 0;
-	padding: 0 0 24px 2px;
+	padding: 0 0 1px 2px;
 }
 #contents p a {
 	color: #5a4535;
@@ -542,4 +542,80 @@ hr {
 }
 #connect a.googleplus:hover {
 	background-position: 0 -197px;
+}
+
+
+
+.book-btn:hover {
+    background-color: #45a049;
+}
+
+.book-btn {
+    display: block;
+    width: fit-content;
+    margin-top: 111px;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.special-note {
+    color: #555;
+    line-height: 1.8;
+}
+
+label {
+    font-weight: bold;
+    color: #222;
+}
+
+.required {
+    color: red;
+}
+
+input, select, textarea {
+    margin-top: 5px;
+    margin-bottom: 15px;
+    padding: 8px;
+}
+
+
+
+form p {
+    margin: 0;
+    padding: 0;
+}
+
+
+.booking-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.booking-form {
+    width: 55%;
+}
+
+#booking-summary {
+    width: 35%;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#room-image {
+    width: 100%;
+    max-width: 300px;
+    border: 1px solid #5a4535;
+    border-radius: 5px;
+}
+
+#days-text,
+#total-text {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 15px;
 }

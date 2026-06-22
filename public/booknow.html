@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Book Your Stay - Travlr Getaways</title>
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+<body>
+    <div id="background">
+        <div id="page">
+
+            <div id="header">
+                <div id="logo">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="LOGO" height="100" width="200">
+                    </a>
+                </div>
+
+                <div id="navigation">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="travel.html">Travel</a></li>
+                        <li><a href="rooms.html">Rooms</a></li>
+                        <li><a href="meals.html">Meals</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        
+                    </ul>
+                </div>
+            </div>
+
+            <div id="contents">
+                <div class="box">
+                    <div>
+                        <div class="body">
+
+                            <h1 style="font-family: Arial, Lato; font-size:42px; color:black; font-weight:bold;">
+                             Book Your Stay
+                            </h1>
+
+                            
+
+                            <div class="booking-container">
+
+                                <form class="booking-form">
+
+                                    <p>
+   
+
+                                <p>
+                                    <h1 style="font-family: Arial, Lato; font-size:30px; color:black; font-weight:bold;"></h1>
+                                    <label>Full Name <span class="required">*</span></label><br>
+                                    <input type="text" id="fullname" name="fullname" required>
+                                </p>
+
+                                <p>
+                                    
+                                    <h1 style="font-family: Arial, Lato; font-size:30px; color:black; font-weight:bold;"></h1>
+                                    <label>Email Address <span class="required">*</span></label><br>
+                                    <input type="email" id="email" name="email" required>
+                                </p>
+                                <p>
+                                    <h1 style="font-family: Arial, Lato; font-size:30px; color:black; font-weight:bold;"></h1>
+                                    <label>Room Type:</label><br>
+                                    <select id="room" name="room">
+                                    <option value="first-class">First Class Room - $220 / Day</option>
+                                    <option value="deluxe">Deluxe Room - $150 / Day</option>
+                                    <option value="suite">Suite Room - $180 / Day</option>
+                                    </select>
+                                </p>
+
+                                <p>
+                                    <h1 style="font-family: Arial, Lato; font-size:30px; color:black; font-weight:bold;"></h1>
+                                    <label>Check-In Date<span class="required">*</span></label><br>
+                                    <input type="date" id="checkin" name="checkin" required>
+                                </p>
+
+                                <p>
+                                    <h1 style="font-family: Arial, Lato; font-size:30px; color:black; font-weight:bold;"></h1>
+                                    <label>Check-Out Date<span class="required">*</span></label><br>
+                                    <input type="date" id="checkout" name="checkout" required>
+                                </p>
+
+                                <p>
+                                    <label>Special Requests (optional):</label><br>
+
+                                    <span class="special-note">
+                                        Special requests can't be guaranteed, but the property will do its best to meet your needs.
+                                        <br><br>
+                                        You can always make a special request after your booking is complete.
+                                    </span>
+
+                                    <br><br>
+
+                                    <textarea rows="5" cols="40"></textarea>
+                                </p>
+
+
+                                <p>
+                                    <button type="submit">Submit Reservation</button>
+                                </p>
+
+                                    </form>
+
+                                    <div id="booking-summary">
+                                        <img id="room-image"
+                                            src="images/first-class.jpg"
+                                            alt="Selected Room"
+                                            width="300">
+
+                                        <p id="days-text">Number of days: 0</p>
+                                        <p id="total-text">Total price: $0</p>
+                                    </div>
+
+                                </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="footer">
+            <p>© 2023 Travlr Getaways. All Rights Reserved.</p>
+        </div>
+
+    </div>
+
+
+<script>
+    const roomSelect = document.getElementById("room");
+    const checkin = document.getElementById("checkin");
+    const checkout = document.getElementById("checkout");
+    const roomImage = document.getElementById("room-image");
+    const daysText = document.getElementById("days-text");
+    const totalText = document.getElementById("total-text");
+
+    const rooms = {
+        "first-class": {
+            name: "First Class Room",
+            image: "images/first-class.jpg",
+            price: 220
+        },
+        "deluxe": {
+            name: "Deluxe Room",
+            image: "images/deluxe.jpg",
+            price: 150
+        },
+        "suite": {
+            name: "Suite Room",
+            image: "images/suite.jpg",
+            price: 180
+        }
+    };
+
+    function updateBookingSummary() {
+        const selectedRoom = roomSelect.value;
+        const roomPrice = rooms[selectedRoom].price;
+
+        roomImage.src = rooms[selectedRoom].image;
+
+        const startDate = new Date(checkin.value);
+        const endDate = new Date(checkout.value);
+
+        if (checkin.value && checkout.value && endDate > startDate) {
+            const days = (endDate - startDate) / (1000 * 60 * 60 * 24);
+            const total = days * roomPrice;
+
+            daysText.textContent = "Number of days: " + days;
+            totalText.textContent = "Total price: $" + total;
+        } else {
+            daysText.textContent = "Number of days: 0";
+            totalText.textContent = "Total price: $0";
+        }
+    }
+
+    function createBookingNumber() {
+        return "SNHU-" + Date.now().toString().slice(-6) + "-" + Math.floor(Math.random() * 1000);
+    }
+
+    roomSelect.addEventListener("change", updateBookingSummary);
+    checkin.addEventListener("change", updateBookingSummary);
+    checkout.addEventListener("change", updateBookingSummary);
+
+    checkin.addEventListener("change", function() {
+        checkout.min = checkin.value;
+    });
+
+    document.querySelector("form").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const startDate = new Date(checkin.value);
+        const endDate = new Date(checkout.value);
+
+        if (endDate <= startDate) {
+            alert("Check-out date must be after check-in date.");
+            return;
+        }
+
+        const selectedRoom = roomSelect.value;
+        const roomPrice = rooms[selectedRoom].price;
+        const days = (endDate - startDate) / (1000 * 60 * 60 * 24);
+        const total = days * roomPrice;
+        const bookingNumber = createBookingNumber();
+
+        const booking = {
+            bookingNumber: bookingNumber,
+            fullName: document.getElementById("fullname").value,
+            email: document.getElementById("email").value,
+            room: rooms[selectedRoom].name,
+            checkin: checkin.value,
+            checkout: checkout.value,
+            days: days,
+            total: total
+        };
+
+        fetch("http://localhost:3000/api/bookings", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(booking)
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert("Reservation submitted successfully! Your booking number is: " + bookingNumber);
+            window.location.href = "trackbooking.html?booking=" + bookingNumber;
+        })
+        .catch(error => {
+            alert("Error saving booking.");
+            console.error(error);
+        });
+
+        
+    });
+</script>
+
+
+
+</body>
+</html>
+

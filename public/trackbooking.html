@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Track Booking - Travlr Getaways</title>
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+<body>
+<div id="background">
+    <div id="page">
+        <div id="header">
+            <div id="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="LOGO" height="100" width="200">
+                </a>
+            </div>
+
+            <div id="navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="travel.html">Travel</a></li>
+                    <li><a href="rooms.html">Rooms</a></li>
+                    <li><a href="meals.html">Meals</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="contents">
+            <div class="box">
+                <div>
+                    <div class="body">
+                        <h1>Track Your Booking</h1>
+
+                        
+
+                        <input type="text" id="bookingInput" placeholder="Enter booking number">
+                        <button onclick="trackBooking()">Track Booking</button>
+
+                        <div id="bookingResult"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const bookingFromUrl = urlParams.get("booking");
+
+    if (bookingFromUrl) {
+        document.getElementById("bookingInput").value = bookingFromUrl;
+        trackBooking();
+    }
+
+    function trackBooking() {
+        const bookingNumber = document.getElementById("bookingInput").value;
+
+        fetch("http://localhost:3000/api/bookings/" + bookingNumber)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Booking not found");
+                }
+                return response.json();
+            })
+            .then(booking => {
+                document.getElementById("bookingResult").innerHTML =
+                    "<h2>Booking Found</h2>" +
+                    "<p><strong>Booking Number:</strong> " + booking.bookingNumber + "</p>" +
+                    "<p><strong>Name:</strong> " + booking.fullName + "</p>" +
+                    "<p><strong>Email:</strong> " + booking.email + "</p>" +
+                    "<p><strong>Room:</strong> " + booking.room + "</p>" +
+                    "<p><strong>Check-In:</strong> " + booking.checkin + "</p>" +
+                    "<p><strong>Check-Out:</strong> " + booking.checkout + "</p>" +
+                    "<p><strong>Number of Days:</strong> " + booking.days + "</p>" +
+                    "<p><strong>Total Price:</strong> $" + booking.total + "</p>";
+            })
+            .catch(error => {
+                document.getElementById("bookingResult").innerHTML =
+                    "<p>Booking number not found.</p>";
+            });
+    }
+</script>
+
+<div style="margin-top:-150px; padding:15px; text-align:center;">
+    <p>
+        If you would like to modify your booking or have any questions regarding your reservation,
+        please call <strong>1-800-123-1234</strong>.
+    </p>
+</div>
+
+</body>
+</html>
